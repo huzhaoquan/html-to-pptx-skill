@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Platform Engineering — Q3 Review & Q4 Roadmap (Demo)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E2E8F0;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 20px;
+    }
+    .slide-viewport {
+      width: 1280px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 24px 34px 22px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+    /* Header */
+    .slide-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #E2E8F0;
+      flex-shrink: 0;
+    }
+    .head-left { display: flex; flex-direction: column; gap: 3px; }
+    .head-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: #2563EB;
+      letter-spacing: 0.6px;
+    }
+    .head-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+    .head-tag {
+      padding: 5px 12px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+
+    /* Slide 1 Body */
+    .s1-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 510px 1fr;
+      gap: 18px;
+      min-height: 0;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0F172A;
+      padding-left: 10px;
+      border-left: 3.5px solid #2563EB;
+    }
+    .sec-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+    }
+
+    /* Hero KPI Card */
+    .hero-card {
+      background: linear-gradient(135deg, #0F172A, #1E3A8A);
+      border-radius: 10px;
+      padding: 18px 20px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .hero-label {
+      font-size: 11.5px;
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+    .hero-val {
+      font-size: 32px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+    .hero-val span {
+      font-size: 14px;
+      font-weight: 600;
+      color: #93C5FD;
+      margin-left: 4px;
+    }
+    .hero-badge {
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #E0F2FE;
+    }
+    .stack-bar {
+      display: flex;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      gap: 2px;
+    }
+    .sb-1 { width: 52%; background: #38BDF8; }
+    .sb-2 { width: 31%; background: #60A5FA; }
+    .sb-3 { width: 17%; background: #818CF8; }
+    .hero-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #E2E8F0;
+    }
+
+    /* 3x2 KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      flex: 1;
+    }
+    .kpi-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 14px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .kpi-num {
+      font-size: 21px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.1;
+    }
+    .kpi-num.accent { color: #1D4ED8; }
+    .kpi-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .kpi-desc {
+      font-size: 10.5px;
+      color: #64748B;
+      line-height: 1.35;
+    }
+
+    /* Bottom Breakthrough Strip */
+    .breakthrough-card {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bt-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1E3A8A;
+    }
+    .bt-body {
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .bt-body b { color: #1D4ED8; }
+
+    /* Right Column: 4-Layer Architecture Stack */
+    .arch-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .layer-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .layer-card.l2 { border-left-color: #0284C7; }
+    .layer-card.l3 { border-left-color: #0D9488; }
+    .layer-card.l4 { border-left-color: #4F46E5; }
+    .layer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 175px;
+      flex-shrink: 0;
+    }
+    .layer-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748B;
+    }
+    .layer-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .layer-desc {
+      flex: 1;
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    /* Bottleneck Card */
+    .issue-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .issue-item {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 13px 14px;
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .issue-item b {
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .issue-item b i {
+      font-style: normal;
+      color: #D97706;
+      margin-right: 5px;
+      font-weight: 700;
+    }
+
+    /* Slide 2 Body */
+    .s2-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 0;
+    }
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .pillar-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-top: 3.5px solid #2563EB;
+      border-radius: 9px;
+      padding: 16px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pillar-card.c2 { border-top-color: #0284C7; }
+    .pillar-card.c3 { border-top-color: #0D9488; }
+    .p-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .p-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .p-badge {
+      padding: 3px 8px;
+      background: #DBEAFE;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+    .p-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .p-row {
+      position: relative;
+      padding-left: 11px;
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .p-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 5px;
+      height: 5px;
+      border-radius: 3px;
+      background: #2563EB;
+    }
+    .p-row b { color: #0F172A; }
+
+    /* Native Table */
+    .table-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    table.kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.kpi-table th {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 13px;
+    }
+    table.kpi-table td {
+      padding: 11px 13px;
+      color: #334155;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+    }
+    table.kpi-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+    .goal-pill {
+      color: #1D4ED8;
+      font-weight: 700;
+    }
+
+    /* Timeline Bar */
+    .roadmap-bar {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 15px 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .rm-step {
+      padding-left: 11px;
+      border-left: 3px solid #2563EB;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rm-step.s2 { border-left-color: #0284C7; }
+    .rm-step.s3 { border-left-color: #0D9488; }
+    .rm-q {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+    .rm-t {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .rm-d {
+      font-size: 11px;
+      color: #64748B;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- SLIDE 1 -->
+    <div class="slide-viewport">
+      <section class="slide">
+        <header class="slide-head">
+          <div class="head-left">
+            <div class="head-eyebrow">CLOUD PLATFORM ENGINEERING · Q3 DELIVERY REVIEW</div>
+            <h1 class="head-title">云原生研发效能平台建设阶段总结</h1>
+          </div>
+          <div class="head-tag">全链路交付提效 · 技术复盘</div>
+        </header>
+
+        <div class="s1-body">
+          <!-- Left Column -->
+          <div class="col">
+            <div class="sec-title">
+              <span>核心量化成效</span>
+              <span class="sec-sub">覆盖 12 条核心微服务业务线</span>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-top">
+                <div>
+                  <div class="hero-label">Q3 自动化流水线累计执行</div>
+                  <div class="hero-val">186+<span>万次</span></div>
+                </div>
+                <div class="hero-badge">同比交付效率提升 42%</div>
+              </div>
+              <div class="stack-bar">
+                <div class="sb-1"></div>
+                <div class="sb-2"></div>
+                <div class="sb-3"></div>
+              </div>
+              <div class="hero-legend">
+                <span>CI 自动构建 52%</span>
+                <span>集成与回归验证 31%</span>
+                <span>安全合规扫描 17%</span>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-num accent">94.6%</div>
+                <div class="kpi-name">发布一次性通过率</div>
+                <div class="kpi-desc">较 Q2 基准提升 11 个百分点</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">14 分钟</div>
+                <div class="kpi-name">平均部署耗时</div>
+                <div class="kpi-desc">并行构建与镜像缓存加速</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num accent">3,400+</div>
+                <div class="kpi-name">标准化基线用例</div>
+                <div class="kpi-desc">覆盖核心网关与计费链路</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">99.95%</div>
+                <div class="kpi-name">集群调度可用性</div>
+                <div class="kpi-desc">多可用区容灾演练 100% 达标</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num accent">88%</div>
+                <div class="kpi-name">AI 脚本采纳率</div>
+                <div class="kpi-desc">试点场景接口回归脚本生成</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">-63%</div>
+                <div class="kpi-name">线上回滚率下降</div>
+                <div class="kpi-desc">灰度观测与自动止损策略生效</div>
+              </div>
+            </div>
+
+            <div class="breakthrough-card">
+              <div class="bt-title">核心架构突破 · 统一编排引擎上线</div>
+              <div class="bt-body">
+                从 0 到 1 构建声明式工作流引擎，打通 <b>代码门禁 + 镜像制品 + 多云部署</b> 链路；试点引入大模型辅助异常归因，平均故障定位时间由 45 分钟缩短至 12 分钟。
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col">
+            <div class="sec-title">
+              <span>四层平台架构体系</span>
+              <span class="sec-sub">全栈可观测与统一治理</span>
+            </div>
+
+            <div class="arch-stack">
+              <div class="layer-card">
+                <div class="layer-left">
+                  <div class="layer-tag">L4 研发门户层</div>
+                  <div class="layer-name">开发者自助工作台</div>
+                </div>
+                <div class="layer-desc">提供需求看板、发布审批流、变更影响面评估与一键回滚入口，屏蔽底层异构集群差异。</div>
+              </div>
+              <div class="layer-card l2">
+                <div class="layer-left">
+                  <div class="layer-tag">L3 智能编排层</div>
+                  <div class="layer-name">DAG 工作流与 AI 助手</div>
+                </div>
+                <div class="layer-desc">支持多环境拓扑编排、动态卡点校验，以及基于日志聚合的构建失败根因自动诊断。</div>
+              </div>
+              <div class="layer-card l3">
+                <div class="layer-left">
+                  <div class="layer-tag">L2 质量观测层</div>
+                  <div class="layer-name">全链路压测与追踪</div>
+                </div>
+                <div class="layer-desc">统一采集 Traces、Metrics 与结构化日志，建立发布前 SLA 性能基线自动比对门禁。</div>
+              </div>
+              <div class="layer-card l4">
+                <div class="layer-left">
+                  <div class="layer-tag">L1 算力底座层</div>
+                  <div class="layer-name">弹性容器调度资源池</div>
+                </div>
+                <div class="layer-desc">基于 Kubernetes 按需伸缩 Serverless 构建节点，闲时资源利用率提升至 68%。</div>
+              </div>
+            </div>
+
+            <div class="sec-title" style="margin-top: 2px;">
+              <span>当前核心瓶颈与待改进项</span>
+              <span class="sec-sub">下一阶段重点攻坚方向</span>
+            </div>
+
+            <div class="issue-grid">
+              <div class="issue-item">
+                <div><b><i>01</i>跨团队模板尚未统一</b>：存量业务存在独立脚本维护成本，需推进 YAML 规范收口。</div>
+              </div>
+              <div class="issue-item">
+                <div><b><i>02</i>AI 尚未平台化规模推广</b>：仅在部分接口与日志场景跑通，缺少知识库联动。</div>
+              </div>
+              <div class="issue-item">
+                <div><b><i>03</i>边缘节点弱网构建波动</b>：跨区镜像同步耗时较长，影响高峰期任务并发排队。</div>
+              </div>
+              <div class="issue-item">
+                <div><b><i>04</i>成本分摊与资源画像缺位</b>：缺少按业务域统计的算力开销看板，精细降本不足。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide-viewport">
+      <section class="slide">
+        <header class="slide-head">
+          <div class="head-left">
+            <div class="head-eyebrow">NEXT QUARTER ROADMAP · ARCHITECTURE &amp; AI</div>
+            <h1 class="head-title">Q4 平台统一治理与 AI 工程化提效规划</h1>
+          </div>
+          <div class="head-tag">战略规划 · 量化目标</div>
+        </header>
+
+        <div class="s2-body">
+          <div class="pillar-grid">
+            <div class="pillar-card">
+              <div class="p-head">
+                <div class="p-title">01 统一研发门户与生态对接</div>
+                <div class="p-badge">平台一体化</div>
+              </div>
+              <div class="p-list">
+                <div class="p-row"><b>存量流水线收口</b>：完成全部 12 条业务线模板化迁移，清理历史分散脚本。</div>
+                <div class="p-row"><b>外部系统开放集成</b>：对接项目管理、告警与审计平台，实现状态自动流转。</div>
+                <div class="p-row"><b>制品溯源与合规</b>：关键发布节点强制附带 SBOM 清单与安全签名校验。</div>
+              </div>
+            </div>
+
+            <div class="pillar-card c2">
+              <div class="p-head">
+                <div class="p-title">02 AI 赋能研发与质量协同</div>
+                <div class="p-badge">AI 提效</div>
+              </div>
+              <div class="p-list">
+                <div class="p-row"><b>智能变更风险评估</b>：AI 解析需求文档并自动推荐回归范围与发布策略。</div>
+                <div class="p-row"><b>用例脚本批量生成</b>：联动代码 Diff 生成边界用例与可执行自动化脚本。</div>
+                <div class="p-row"><b>发布风险自愈闭环</b>：识别指标异常后自动触发限流或回滚，减少人工值守。</div>
+              </div>
+            </div>
+
+            <div class="pillar-card c3">
+              <div class="p-head">
+                <div class="p-title">03 弹性算力与精细化 FinOps</div>
+                <div class="p-badge">降本稳态</div>
+              </div>
+              <div class="p-list">
+                <div class="p-row"><b>多级缓存与镜像预热</b>：建设跨区 P2P 分发节点，消除构建峰值排队等待。</div>
+                <div class="p-row"><b>空闲算力潮汐调度</b>：夜间自动释放测试沙箱资源用于离线质量巡检。</div>
+                <div class="p-row"><b>成本可视化看板</b>：按项目维度输出算力消耗周报与异常配额提醒。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <div class="sec-title">
+              <span>Q4 核心指标演进目标</span>
+              <span class="sec-sub">可量化、可验收的季度交付承诺</span>
+            </div>
+            <table class="kpi-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">评估维度</th>
+                  <th style="width: 24%;">当前基准（Q3）</th>
+                  <th style="width: 24%;">Q4 目标值</th>
+                  <th style="width: 28%;">关键落地举措</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>流水线标准化覆盖率</td>
+                  <td>68%（试点业务线）</td>
+                  <td><span class="goal-pill">95%+ 全量收口</span></td>
+                  <td>YAML 模板化迁移与门禁规范统一</td>
+                </tr>
+                <tr>
+                  <td>平均端到端构建耗时</td>
+                  <td>14.0 分钟</td>
+                  <td><span class="goal-pill">&le; 8.5 分钟</span></td>
+                  <td>分布式构建缓存 + P2P 镜像分发</td>
+                </tr>
+                <tr>
+                  <td>AI 辅助用例生成采纳率</td>
+                  <td>试点 88%（单模块）</td>
+                  <td><span class="goal-pill">全平台 75%+ 规模化</span></td>
+                  <td>接入业务知识库与代码上下文检索</td>
+                </tr>
+                <tr>
+                  <td>平均故障定位恢复时间</td>
+                  <td>12.0 分钟</td>
+                  <td><span class="goal-pill">&le; 5.0 分钟</span></td>
+                  <td>可观测异常自动归因与一键止损</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="roadmap-bar">
+            <div class="rm-step">
+              <div class="rm-q">Phase 1 · M10 统一收口</div>
+              <div class="rm-t">模板标准化与外部系统打通</div>
+              <div class="rm-d">完成存量流水线迁移与工单发布状态双向同步。</div>
+            </div>
+            <div class="rm-step s2">
+              <div class="rm-q">Phase 2 · M11 智能编排</div>
+              <div class="rm-t">AI 质量助手与分布式缓存上线</div>
+              <div class="rm-d">上线变更风险分析、用例自动生成及跨区镜像加速。</div>
+            </div>
+            <div class="rm-step s3">
+              <div class="rm-q">Phase 3 · M12 生态闭环</div>
+              <div class="rm-t">FinOps 成本看板与自愈演练验收</div>
+              <div class="rm-d">实现多云算力细粒度计量及核心链路自动止损验收。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
